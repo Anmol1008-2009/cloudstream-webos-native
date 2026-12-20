@@ -1,0 +1,13 @@
+diff --git a/media/src/starfish_backend.cpp b/media/src/starfish_backend.cpp
+index 0000000..1111111 100644
+--- a/media/src/starfish_backend.cpp
++++ b/media/src/starfish_backend.cpp
+@@ -375,7 +375,7 @@ std::string StarfishBackend::build_load_payload(const LoadParams& l) {
+     // declares its own rate class; HEVC stays at 60, the value its Dolby Vision runs were verified at.
+     // A TV that reports a smaller decoder (an FHD set) bounds the envelope further.
+     const bool fhd = l.video == CodecId::H264 && l.width > 0 && l.height > 0 && l.width <= 1920 && l.height <= 1088;
+-    int max_w = fhd ? 1920 : 3840, max_h = fhd ? 1080 : 2160;
++    int max_w = fhd ? l.width : 3840, max_h = fhd ? l.height : 2160;
+     if (l.decoder_max_width > 0 && l.decoder_max_height > 0) {
+         max_w = std::min(max_w, l.decoder_max_width);
+         max_h = std::min(max_h, l.decoder_max_height);
