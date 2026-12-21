@@ -1,0 +1,13 @@
+diff --git a/media/src/starfish_backend.cpp b/media/src/starfish_backend.cpp
+index 1111111..2222222 100644
+--- a/media/src/starfish_backend.cpp
++++ b/media/src/starfish_backend.cpp
+@@ -431,7 +431,7 @@ std::string StarfishBackend::build_load_payload(const LoadParams& l) {
+     p += std::string(",\"queryPosition\":false,\"lowDelayMode\":") + (has_audio ? "false" : "true");
+     p += ",\"transmission\":{\"contentsType\":\"LIVE\"}";
+     p += ",\"adaptiveStreaming\":{\"audioOnly\":false";
+-    if (l.frame_rate > 0) p += ",\"adaptiveResolution\":true";
++    if (l.frame_rate > 0) p += ",\"adaptiveResolution\":false";
+     p += ",\"maxWidth\":" + std::to_string(max_w) + ",\"maxHeight\":" + std::to_string(max_h) +
+          ",\"maxFrameRate\":" + std::to_string(max_fps) + "}}}]}";
+     return p;
